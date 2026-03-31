@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #FAF7F2;
+    color: #1A1A1A;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #C9A84C;
+    color: #FAF7F2;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply inline-block px-8 py-3 border border-gold text-gold text-xs tracking-widest uppercase font-sans font-light
+           transition-all duration-500 ease-in-out
+           hover:bg-gold hover:text-cream;
+  }
+
+  .btn-gold-filled {
+    @apply inline-block px-8 py-3 bg-gold text-cream text-xs tracking-widest uppercase font-sans font-light
+           transition-all duration-500 ease-in-out
+           hover:bg-gold-dark;
+  }
+
+  .section-label {
+    @apply text-xs tracking-widest uppercase font-sans font-light text-gold;
+  }
+
+  .section-title {
+    @apply font-serif font-light text-ink;
+  }
+
+  .divider-gold {
+    @apply w-12 h-px bg-gold mx-auto my-6;
+  }
+
+  .input-luxury {
+    @apply w-full bg-transparent border-b border-ink-muted/30 py-3 px-0
+           font-sans font-light text-sm text-ink placeholder-ink-muted/50
+           focus:outline-none focus:border-gold transition-colors duration-300;
+  }
+
+  .select-luxury {
+    @apply w-full bg-transparent border-b border-ink-muted/30 py-3 px-0
+           font-sans font-light text-sm text-ink
+           focus:outline-none focus:border-gold transition-colors duration-300
+           appearance-none cursor-pointer;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Scrollbar discrète */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #C9A84C;
+  border-radius: 2px;
+}
+
+/* Animations au scroll */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-in {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+}
